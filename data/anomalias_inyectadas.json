@@ -1,0 +1,36 @@
+{
+  "descripcion": "Días con número de ventas alterado a propósito (pico = multiplicado, caida = reducido).",
+  "semilla": 42,
+  "anomalias": [
+    {
+      "fecha": "2024-03-15",
+      "tipo": "pico",
+      "factor": 5.0
+    },
+    {
+      "fecha": "2024-07-04",
+      "tipo": "caida",
+      "factor": 0.05
+    },
+    {
+      "fecha": "2024-10-22",
+      "tipo": "pico",
+      "factor": 4.0
+    },
+    {
+      "fecha": "2025-02-11",
+      "tipo": "pico",
+      "factor": 4.5
+    },
+    {
+      "fecha": "2025-05-20",
+      "tipo": "caida",
+      "factor": 0.05
+    },
+    {
+      "fecha": "2025-09-09",
+      "tipo": "pico",
+      "factor": 6.0
+    }
+  ]
+}

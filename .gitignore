@@ -1,0 +1,19 @@
+.env
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+venv/
+.gradio/
+
+# Salidas generadas (el código crea las carpetas)
+outputs/graficas/*.png
+outputs/reportes/*.md
+
+# Bases de datos reales grandes: súbelas solo si la licencia lo permite y pesan poco
+data/*.db
+!data/demo_tienda.db
+data/*.csv
+GUIA_EJECUCION_GEMINI.md
+CLAUDE.md
+notebooks

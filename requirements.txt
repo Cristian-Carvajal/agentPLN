@@ -1,0 +1,10 @@
+# Versiones probadas el 2026-11-28 con Python 3.12.3 y 3.13
+smolagents[litellm,gradio]==1.26.0
+litellm==1.111.0
+pandas==3.0.5
+numpy==2.5.3
+matplotlib==3.11.2
+sqlglot==30.35.0
+python-dotenv==1.2.3
+gradio==6.32.0
+jupyter
