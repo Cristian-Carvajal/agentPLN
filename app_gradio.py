@@ -91,7 +91,7 @@ def crear_app(bd_ruta: str, modelo_id: str | None, tipo: str) -> gr.Blocks:
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--bd", default="data/demo_tienda.db")
-    ap.add_argument("--modelo", help="ID del modelo Gemini (por defecto LLM_MODEL_ID o gemini/gemini-3.6-flash)")
+    ap.add_argument("--modelo", help="ID del modelo Gemini (por defecto LLM_MODEL_ID o gemini/gemini-3.5-flash-lite)")
     ap.add_argument("--tipo", default="code", choices=["code", "tool_calling"])
     args = ap.parse_args()
     crear_app(args.bd, args.modelo, args.tipo).launch()
