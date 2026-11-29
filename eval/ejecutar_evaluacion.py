@@ -114,7 +114,7 @@ def main():
     ap.add_argument("--bd", default=str(RAIZ / "data" / "demo_tienda.db"))
     ap.add_argument("--preguntas", default=str(RAIZ / "eval" / "preguntas_demo.jsonl"))
     ap.add_argument("--anomalias", default=str(RAIZ / "data" / "anomalias_inyectadas.json"))
-    ap.add_argument("--modelo", help="ID del modelo Gemini (por defecto LLM_MODEL_ID o gemini/gemini-3.6-flash)")
+    ap.add_argument("--modelo", help="ID del modelo Gemini (por defecto LLM_MODEL_ID o gemini/gemini-3.5-flash-lite)")
     ap.add_argument("--tipo", default="code", choices=["code", "tool_calling"])
     ap.add_argument("--max-pasos", type=int, default=10)
     ap.add_argument("--limite", type=int, help="Evalúa solo las primeras N preguntas")

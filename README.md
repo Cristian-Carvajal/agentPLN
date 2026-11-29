@@ -4,7 +4,7 @@ Proyecto 3 — Agentes de IA (Parte 2). Agente construido con [smolagents](https
 responde en español preguntas sobre una base de datos SQLite: genera SQL de solo lectura, grafica, describe
 tendencias, detecta anomalías y explica el resultado. El LLM es Gemini (Google AI Studio, nivel gratuito).
 
-**Integrantes:** _(nombre 1)_, _(nombre 2)_ · **Video:** _(enlace)_ · **Informe:** `notebooks/informe_tecnico.ipynb`
+**Integrantes:** Cristian Carvajal, Julian Carvajal · **Video:** _(enlace)_ · **Informe:** [`notebooks/informe_tecnico.ipynb`](notebooks/informe_tecnico.ipynb) (se ejecuta sin clave de API, salvo la demostración con el LLM)
 
 ## Arquitectura
 
@@ -23,8 +23,12 @@ Pregunta (CLI / Gradio)
 
 ## Instalación
 
+Requiere **Python 3.12 o 3.13** (versiones probadas). Con Python 3.10 la instalación falla, porque `pandas==3.0.5`
+exige Python 3.11 o superior. En Linux/WSL el intérprete suele llamarse `python3` o `python3.12`. Dentro del entorno
+virtual activado, el comando `python` ya existe y los demás comandos de este README funcionan tal cual.
+
 ```bash
-python -m venv venv && source venv/bin/activate        # Windows: venv\Scripts\activate
+python3.12 -m venv venv && source venv/bin/activate    # Windows: py -3.12 -m venv venv && venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
@@ -32,14 +36,14 @@ Crea el archivo `.env` en la raíz (está en `.gitignore`; no lo subas a GitHub)
 
 ```
 GEMINI_API_KEY=tu_clave_de_google_ai_studio
-LLM_MODEL_ID=gemini/gemini-3.6-flash
+LLM_MODEL_ID=gemini/gemini-3.5-flash-lite
 LLM_RPM=5
 ```
 
 | Variable | Obligatoria | Valor por defecto | Uso |
 | --- | --- | --- | --- |
 | `GEMINI_API_KEY` | sí | — | clave de https://aistudio.google.com |
-| `LLM_MODEL_ID` | no | `gemini/gemini-3.6-flash` | modelo Gemini |
+| `LLM_MODEL_ID` | no | `gemini/gemini-3.5-flash-lite` | modelo Gemini (el argumento `--modelo` tiene prioridad) |
 | `LLM_RPM` | no | `5` | solicitudes por minuto |
 | `LLM_TEMPERATURE` | no | la del modelo | temperatura |
 | `LLM_REINTENTOS` | no | `5` | intentos ante errores 429 y 503 |
@@ -47,14 +51,16 @@ LLM_RPM=5
 
 Modelos gratuitos según la [página de precios](https://ai.google.dev/gemini-api/docs/pricing) (2026-11-28):
 `gemini/gemini-3.8-flash`, `gemini/gemini-3.6-flash`, `gemini/gemini-3.5-flash-lite`. Los límites RPM/RPD son
-por proyecto y se ven en https://aistudio.google.com/rate-limit.
+por proyecto y se ven en https://aistudio.google.com/rate-limit. Con `gemini/gemini-3.6-flash` se observó que el
+modelo a veces no cierra el bloque de código y escribe observaciones inventadas; `limitar_a_un_bloque` lo corrige
+(ver `agente_datos/agent.py`).
 
 ## Uso
 
 ```bash
 # CLI
 python -m agente_datos.cli --pregunta "¿Cuál fue el total vendido en 2025, en pesos?"
-python -m agente_datos.cli --modelo gemini/gemini-3.5-flash-lite --tipo tool_calling   # modo interactivo
+python -m agente_datos.cli --modelo gemini/gemini-3.6-flash --tipo tool_calling   # modo interactivo
 
 # Aplicación web
 python app_gradio.py --bd data/demo_tienda.db

@@ -19,7 +19,7 @@ def main():
     ap = argparse.ArgumentParser(description="Agente analista de datos con lenguaje natural (smolagents)")
     ap.add_argument("--bd", default="data/demo_tienda.db", help="Ruta a la base SQLite")
     ap.add_argument("--pregunta", help="Pregunta única; sin este argumento entra en modo interactivo")
-    ap.add_argument("--modelo", help="ID del modelo Gemini (por defecto LLM_MODEL_ID o gemini/gemini-3.5-flash)")
+    ap.add_argument("--modelo", help="ID del modelo Gemini (por defecto LLM_MODEL_ID o gemini/gemini-3.5-flash-lite)")
     ap.add_argument("--tipo", default="code", choices=["code", "tool_calling"])
     ap.add_argument("--max-pasos", type=int, default=10)
     args = ap.parse_args()

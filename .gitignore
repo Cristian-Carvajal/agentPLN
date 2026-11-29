@@ -16,4 +16,6 @@ data/*.db
 data/*.csv
 GUIA_EJECUCION_GEMINI.md
 CLAUDE.md
-notebooks
+# notebooks/ se versiona: contiene el informe técnico entregable
+# Guion del video (uso interno del equipo)
+guion_video.md

@@ -2,7 +2,7 @@
 
 Variables de .env:
   GEMINI_API_KEY   clave de Google AI Studio (obligatoria)
-  LLM_MODEL_ID     ID del modelo (por defecto gemini/gemini-3.6-flash)
+  LLM_MODEL_ID     ID del modelo (por defecto gemini/gemini-3.5-flash-lite)
   LLM_RPM          solicitudes por minuto (por defecto 5)
   LLM_TEMPERATURE  temperatura (opcional)
   LLM_REINTENTOS   intentos totales ante errores 429 y 503 (por defecto 5)
